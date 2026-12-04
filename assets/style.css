@@ -239,9 +239,9 @@ h1 {
   white-space: nowrap;
 }
 .gantt-today-line {
-  position: absolute; top: 0; bottom: -9999px;
+  position: absolute; top: 0; bottom: 0;
   width: 2px; background: #22c55e; opacity: .7;
-  z-index: 10;
+  z-index: 10; pointer-events: none;
 }
 
 .gantt-row {

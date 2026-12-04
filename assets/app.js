@@ -400,6 +400,7 @@ function renderFilterChips() {
 function renderGantt() {
   const data = confirmedOnly(filtered());
   if (data.length === 0) {
+    document.getElementById("ganttAxis").innerHTML = "";
     document.getElementById("ganttRows").innerHTML = `<div class="empty-state" style="padding:40px"><p>일정이 확정된 항목이 없어요. 필터를 조정해보세요.</p></div>`;
     return;
   }
@@ -422,12 +423,13 @@ function renderGantt() {
     cur.setMonth(cur.getMonth()+1);
   }
 
+  const todayPct = Number(pct(new Date().toISOString().slice(0,10)));
+  const todayLine = todayPct >= 0 && todayPct <= 100
+    ? `<div class="gantt-today-line" style="left:${todayPct}%" title="오늘"></div>`
+    : "";
   document.getElementById("ganttAxis").innerHTML = months.map(m =>
     `<div class="gantt-month" style="left:${m.left}%">${m.label}</div>`
-  ).join("") + (() => {
-    const todayPct = pct(new Date().toISOString().slice(0,10));
-    return `<div class="gantt-today-line" style="left:${todayPct}%" title="오늘"></div>`;
-  })();
+  ).join("") + todayLine;
 
   document.getElementById("ganttRows").innerHTML = data.map(a => {
     const color = UNI_COLORS[a.uni] || "#6b7280";
@@ -443,6 +445,7 @@ function renderGantt() {
           <span class="gantt-dept">${a.dept.length > 16 ? a.dept.slice(0,16) + "…" : a.dept}</span>
         </div>
         <div class="gantt-bar-area">
+          ${todayLine}
           <!-- 접수 기간 바 -->
           <div class="gantt-bar apply-bar" style="left:${applyLeft}%; width:${Math.max(parseFloat(applyWidth), 0.5)}%; background:${color}44; border:1.5px solid ${color}"
             title="원서접수: ${a.apply_start} ~ ${a.apply_end}"></div>
