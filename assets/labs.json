@@ -1,0 +1,64 @@
+{
+  "KAIST": [
+    {
+      "uni": "KAIST",
+      "prof": "유백준",
+      "lab": "자연어처리 & 기계학습",
+      "url": "https://ai-systems.kaist.ac.kr"
+    },
+    {
+      "uni": "KAIST",
+      "prof": "김성훈",
+      "lab": "컴퓨터 보안 & AI",
+      "url": "https://cs.kaist.ac.kr"
+    },
+    {
+      "uni": "KAIST",
+      "prof": "이준석",
+      "lab": "컴퓨터 비전",
+      "url": "https://ai-systems.kaist.ac.kr"
+    }
+  ],
+  "서울대": [
+    {
+      "uni": "서울대",
+      "prof": "문병로",
+      "lab": "Learning & Reasoning",
+      "url": "https://gsai.snu.ac.kr"
+    },
+    {
+      "uni": "서울대",
+      "prof": "김장우",
+      "lab": "AI Platform & 고성능 컴퓨터",
+      "url": "https://gsai.snu.ac.kr"
+    },
+    {
+      "uni": "서울대",
+      "prof": "장원철",
+      "lab": "Data Intelligence",
+      "url": "https://gsai.snu.ac.kr"
+    }
+  ],
+  "고려대": [
+    {
+      "uni": "고려대",
+      "prof": "미정",
+      "lab": "DAIS Lab (데이터 & 적응형 지능)",
+      "url": "https://gscit.korea.ac.kr/gscit/research/lab_intro.do"
+    },
+    {
+      "uni": "고려대",
+      "prof": "미정",
+      "lab": "Actionable Intelligence Lab (의사결정 AI)",
+      "url": "https://gscit.korea.ac.kr/gscit/research/lab_intro.do"
+    }
+  ],
+  "POSTECH": [
+    {
+      "uni": "POSTECH",
+      "prof": "미정",
+      "lab": "AI 연구실",
+      "url": "https://ai.postech.ac.kr/research"
+    }
+  ]
+}

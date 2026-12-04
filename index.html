@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GradFlow | 국내 AI 대학원 입시 일정</title>
+  <meta name="description" content="국내 AI·컴퓨터과학 대학원 입시 일정을 한눈에. D-day 카운트다운, 가로 타임라인, 지원 현황 트래커." />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<!-- ───── NAV ───── -->
+<header class="nav">
+  <a class="nav-logo" href="#">
+    <span class="logo-mark">G</span>
+    <span>GradFlow</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#overview">타임라인</a>
+    <a href="#cards">학교별</a>
+    <a href="#planner">준비 플래너</a>
+    <a href="#tracker">내 지원 현황</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="btn-ghost" id="trackerNavBtn" onclick="scrollTo('#tracker')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      내 지원 현황
+      <span id="trackerBadge" class="badge" style="display:none">0</span>
+    </button>
+    <button class="btn-icon" onclick="toggleTheme()" title="다크모드">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ───── HERO ───── -->
+<section class="hero">
+  <div class="hero-bg-gradient"></div>
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">2027학년도 AI 대학원 입시 일정</p>
+      <h1>마감일을<br/><span class="gradient-text">한눈에</span> 보자</h1>
+      <p class="hero-sub">AI·컴퓨터과학 + 뇌과학·뇌공학·인지과학 대학원 일정을<br/>가로 타임라인·D-day·지원 트래커로 보여줘요.</p>
+      <p class="data-credit">📋 각 대학원 공식 모집요강 기준 · 전형 일정은 수시로 바뀌니 공식 공고 반드시 재확인</p>
+    </div>
+    <div class="dday-strip" id="ddayStrip">
+      <!-- D-day 카드들 JS로 렌더 -->
+    </div>
+  </div>
+</section>
+
+<!-- ───── FILTERS ───── -->
+<div class="filter-bar-wrap" id="overview">
+  <div class="container">
+    <div class="filter-bar">
+      <span class="filter-label">분야</span>
+      <div class="filter-chips" id="domainChips"></div>
+    </div>
+    <div class="filter-bar">
+      <span class="filter-label">대학 필터</span>
+      <div class="filter-chips" id="filterChips">
+        <!-- JS로 렌더 -->
+      </div>
+      <div class="filter-actions">
+        <button class="btn-xs" onclick="selectAll()">전체 선택</button>
+        <button class="btn-xs" onclick="clearAll()">전체 해제</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ───── GANTT TIMELINE ───── -->
+<section class="section" id="ganttSection">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>가로 타임라인</h2>
+        <p class="section-desc">원서접수 → 면접 → 최종발표 흐름을 한눈에</p>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot apply"></span>원서접수</span>
+        <span class="legend-item"><span class="legend-dot interview"></span>면접</span>
+        <span class="legend-item"><span class="legend-dot result"></span>발표</span>
+        <span class="legend-item"><span class="legend-dot today"></span>오늘</span>
+      </div>
+    </div>
+    <div class="gantt-wrap">
+      <div class="gantt-scroll">
+        <div class="gantt-axis" id="ganttAxis"></div>
+        <div id="ganttRows"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── CARDS ───── -->
+<section class="section alt-bg" id="cards">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>학교별 상세 일정</h2>
+        <p class="section-desc">클릭해서 공식 링크·메모 확인. ★ 눌러 내 리스트에 추가.</p>
+      </div>
+      <div class="sort-bar">
+        <label class="filter-label">정렬</label>
+        <select class="select" id="sortSelect" onchange="renderCards()">
+          <option value="apply_end">원서 마감순</option>
+          <option value="result">최종발표순</option>
+          <option value="uni">대학명순</option>
+        </select>
+      </div>
+    </div>
+    <div id="cardGrid" class="card-grid"></div>
+
+    <div id="unconfirmedSection" class="unconfirmed-section hidden">
+      <div class="unconfirmed-divider">
+        <span>⏳ 일정 미확인 — 공식 모집요강이 아직 안 나온 학교들이에요</span>
+      </div>
+      <div id="unconfirmedGrid" class="card-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── PLANNER ───── -->
+<section class="section alt-bg" id="planner">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>입시 준비 플래너</h2>
+        <p class="section-desc">입시 마감일을 선택하면 역산해서 오늘부터 해야 할 일들을 보여줘요.</p>
+      </div>
+    </div>
+
+    <div class="planner-controls">
+      <div class="control-group">
+        <label class="filter-label" for="plannerDate">입시 마감일:</label>
+        <input type="date" id="plannerDate" class="date-input" onchange="updatePlanner()" />
+        <span id="daysRemaining" class="days-remaining"></span>
+      </div>
+
+      <div class="control-group">
+        <label class="filter-label" for="targetUni">목표 대학:</label>
+        <select id="targetUni" class="select" onchange="updatePlanner()">
+          <option value="">-- 대학 선택 --</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="dashboard" class="planner-dashboard hidden">
+      <h3>📊 준비 진행도</h3>
+      <div class="dashboard-stats">
+        <div class="stat-box">
+          <div class="stat-label">전체 진행률</div>
+          <div class="stat-value" id="overallProgress">0%</div>
+          <div class="progress-bar"><div id="overallProgressBar" class="progress-fill"></div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">필수 서류</div>
+          <div class="stat-value" id="docCount">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">준비 완료</div>
+          <div class="stat-value" id="docDone">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="requirementsGuide" class="requirements-guide hidden">
+      <h3>✅ 필수 서류 & 준비 가이드</h3>
+      <div id="requirementsList" class="requirements-list"></div>
+    </div>
+
+    <div id="plannerTimeline" class="planner-timeline">
+      <!-- 월별 체크리스트 JS로 렌더 -->
+    </div>
+
+    <div id="labsPreview" class="labs-preview hidden">
+      <h3>🔬 주요 연구실</h3>
+      <div id="labsGrid" class="labs-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── TRACKER ───── -->
+<section class="section" id="tracker">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>내 지원 현황</h2>
+        <p class="section-desc">지원할 학교를 추가하고 준비 상황을 체크하세요. 브라우저에 저장돼요.</p>
+      </div>
+      <button class="btn-ghost" onclick="clearTracker()" style="color:var(--text-muted); font-size:.8rem">초기화</button>
+    </div>
+
+    <div id="trackerEmpty" class="empty-state">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <p>학교별 카드에서 ★ 버튼을 눌러 추가하세요.</p>
+    </div>
+
+    <div id="trackerList" class="tracker-list"></div>
+  </div>
+</section>
+
+<!-- ───── FOOTER ───── -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <span class="logo-mark small">G</span>
+      <strong>GradFlow</strong>
+      <p>입시 일정 정보는 각 대학원 공식 발표를 기준으로 직접 조사·갱신합니다.<br/>
+      오류·업데이트는 <a href="https://github.com/openprojectarchive/GradFlow/issues" target="_blank" rel="noopener">GitHub Issue</a>로 알려주세요.</p>
+    </div>
+    <div class="footer-right">
+      <a href="https://github.com/openprojectarchive/GradFlow" target="_blank" rel="noopener">GitHub</a>
+      <span style="color:var(--text-muted); font-size:.8rem">© 2026 GradFlow · MIT</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ───── DETAIL MODAL ───── -->
+<div id="modal" class="modal-overlay hidden" onclick="closeModal(event)">
+  <div class="modal-box" role="dialog">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
