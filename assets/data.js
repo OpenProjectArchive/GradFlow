@@ -672,10 +672,259 @@ const ADMISSIONS = [
     note: "2027학년도 전형 일정은 아직 확인 못했어요 — 대학원 홈페이지에서 최신 모집요강을 확인하세요.",
     color: "#065f46",
   },
+  // 공식 대학원 안내를 확인한 추가 과정 (입시 날짜는 별도 검증)
+  {
+    "id": "pknu-ai-unconfirmed",
+    "uni": "부경대",
+    "dept": "일반대학원 인공지능융합학과",
+    "type": "일정 확인 필요",
+    "domain": "ai",
+    "confirmed": false,
+    "apply_start": null,
+    "apply_end": null,
+    "interview": null,
+    "result": null,
+    "next": null,
+    "links": [
+      {
+        "label": "공식 과정·모집 안내",
+        "url": "https://ai_conv.pknu.ac.kr/"
+      }
+    ],
+    "note": "부산 · 일반대학원 인공지능융합학과. 2027학년도 입시 날짜는 이 사이트에 아직 검증·등록되지 않았습니다.",
+    "color": "#d5c9ed",
+    "source_checked_at": "2026-12-04"
+  },
+  {
+    "id": "gnu-ai-unconfirmed",
+    "uni": "경상국립대",
+    "dept": "일반대학원 AI융합공학과",
+    "type": "일정 확인 필요",
+    "domain": "ai",
+    "confirmed": false,
+    "apply_start": null,
+    "apply_end": null,
+    "interview": null,
+    "result": null,
+    "next": null,
+    "links": [
+      {
+        "label": "공식 과정·모집 안내",
+        "url": "https://www.gnu.ac.kr/graduate/cm/cntnts/cntntsView.do?cntntsId=1770&mi=2305"
+      }
+    ],
+    "note": "경남 진주 · 석사·박사·석박통합 과정. 2027학년도 입시 날짜는 이 사이트에 아직 검증·등록되지 않았습니다.",
+    "color": "#cde6df",
+    "source_checked_at": "2026-12-04"
+  },
+  {
+    "id": "jnu-ds-unconfirmed",
+    "uni": "전남대",
+    "dept": "데이터사이언스대학원",
+    "type": "일정 확인 필요",
+    "domain": "ai",
+    "confirmed": false,
+    "apply_start": null,
+    "apply_end": null,
+    "interview": null,
+    "result": null,
+    "next": null,
+    "links": [
+      {
+        "label": "공식 과정·모집 안내",
+        "url": "https://ds.jnu.ac.kr/ds/24004/subview.do"
+      }
+    ],
+    "note": "광주 · 공식 사이트에 2027학년도 전기 및 전기 추가 모집 안내가 있습니다. 추가 모집요강은 (안)으로 게시되어 있어 확정 여부와 세부 일정을 공식 안내에서 확인하세요. 2027학년도 입시 날짜는 이 사이트에 아직 검증·등록되지 않았습니다.",
+    "color": "#e9cddd",
+    "source_checked_at": "2026-12-04"
+  },
+  {
+    "id": "jbnu-physical-ai-unconfirmed",
+    "uni": "전북대",
+    "dept": "AI융합대학원 피지컬-AI융합공학과",
+    "type": "일정 확인 필요",
+    "domain": "ai",
+    "confirmed": false,
+    "apply_start": null,
+    "apply_end": null,
+    "interview": null,
+    "result": null,
+    "next": null,
+    "links": [
+      {
+        "label": "공식 과정·모집 안내",
+        "url": "https://graduate.jbnu.ac.kr/web/page.php?pcode=KB"
+      }
+    ],
+    "note": "전북 전주 · 석사·박사 과정. 로봇·스마트팩토리·물리 시스템과 AI를 융합합니다. 2027학년도 입시 날짜는 이 사이트에 아직 검증·등록되지 않았습니다.",
+    "color": "#ddd1ed",
+    "source_checked_at": "2026-12-04"
+  },
+  {
+    "id": "jbnu-agri-ai-unconfirmed",
+    "uni": "전북대",
+    "dept": "AI융합대학원 스마트농업AI융합학과",
+    "type": "일정 확인 필요",
+    "domain": "ai",
+    "confirmed": false,
+    "apply_start": null,
+    "apply_end": null,
+    "interview": null,
+    "result": null,
+    "next": null,
+    "links": [
+      {
+        "label": "공식 과정·모집 안내",
+        "url": "https://graduate.jbnu.ac.kr/web/page.php?pcode=KB"
+      }
+    ],
+    "note": "전북 전주 · 석사·박사 과정. 농업 데이터·농업로봇·AI 의사결정 등을 다룹니다. 2027학년도 입시 날짜는 이 사이트에 아직 검증·등록되지 않았습니다.",
+    "color": "#ddd1ed",
+    "source_checked_at": "2026-12-04"
+  },
+  {
+    "id": "jbnu-defense-ai-unconfirmed",
+    "uni": "전북대",
+    "dept": "AI융합대학원 첨단AI방위산업융합학과",
+    "type": "일정 확인 필요",
+    "domain": "ai",
+    "confirmed": false,
+    "apply_start": null,
+    "apply_end": null,
+    "interview": null,
+    "result": null,
+    "next": null,
+    "links": [
+      {
+        "label": "공식 과정·모집 안내",
+        "url": "https://graduate.jbnu.ac.kr/web/page.php?pcode=KB"
+      }
+    ],
+    "note": "전북 전주 · 석사 과정. 국방·방위산업과 AI·데이터 기술을 융합합니다. 2027학년도 입시 날짜는 이 사이트에 아직 검증·등록되지 않았습니다.",
+    "color": "#ddd1ed",
+    "source_checked_at": "2026-12-04"
+  },
+  {
+    "id": "kangwon-ds-unconfirmed",
+    "uni": "강원대",
+    "dept": "일반대학원 데이터사이언스학과",
+    "type": "일정 확인 필요",
+    "domain": "ai",
+    "confirmed": false,
+    "apply_start": null,
+    "apply_end": null,
+    "interview": null,
+    "result": null,
+    "next": null,
+    "links": [
+      {
+        "label": "공식 과정·모집 안내",
+        "url": "https://graduate.kangwon.ac.kr/graduate/department/chuncheon/data-science.do"
+      }
+    ],
+    "note": "강원 춘천 · 일반대학원 데이터사이언스학과. 전일제·재직자 등 모집 유형별 지원 조건을 확인하세요. 2027학년도 입시 날짜는 이 사이트에 아직 검증·등록되지 않았습니다.",
+    "color": "#cde2dd",
+    "source_checked_at": "2026-12-04"
+  },
+  {
+    "id": "snu-ds-unconfirmed",
+    "uni": "서울대",
+    "dept": "데이터사이언스대학원",
+    "type": "일정 확인 필요",
+    "domain": "ai",
+    "confirmed": false,
+    "apply_start": null,
+    "apply_end": null,
+    "interview": null,
+    "result": null,
+    "next": null,
+    "links": [
+      {
+        "label": "공식 과정·모집 안내",
+        "url": "https://gsds.snu.ac.kr/academics/acadmic-admission/"
+      }
+    ],
+    "note": "전문석사·석박통합·박사 과정. 모집 차수별 선발 과정과 인원은 입학 공지에서 확인하세요. 2027학년도 입시 날짜는 이 사이트에 아직 검증·등록되지 않았습니다.",
+    "color": "#f8c5c5",
+    "source_checked_at": "2026-12-04"
+  },
+  {
+    "id": "skku-brain-unconfirmed",
+    "uni": "성균관대",
+    "dept": "일반대학원 뇌과학·뇌공학과",
+    "type": "일정 확인 필요",
+    "domain": "brain",
+    "confirmed": false,
+    "apply_start": null,
+    "apply_end": null,
+    "interview": null,
+    "result": null,
+    "next": null,
+    "links": [
+      {
+        "label": "공식 과정·모집 안내",
+        "url": "https://skb.skku.edu/ics/grad_bse_intro.do"
+      }
+    ],
+    "note": "경기 수원 · 인지계산 신경과학·시스템 신경과학·신경공학을 다루는 대학원 과정. 2027학년도 입시 날짜는 이 사이트에 아직 검증·등록되지 않았습니다.",
+    "color": "#e6c5f8",
+    "source_checked_at": "2026-12-04"
+  },
+  {
+    "id": "koreatech-cs-unconfirmed",
+    "uni": "한국기술교육대",
+    "dept": "일반대학원 컴퓨터공학과",
+    "type": "일정 확인 필요",
+    "domain": "ai",
+    "confirmed": false,
+    "apply_start": null,
+    "apply_end": null,
+    "interview": null,
+    "result": null,
+    "next": null,
+    "links": [
+      {
+        "label": "공식 과정·모집 안내",
+        "url": "https://www.koreatech.ac.kr/menu.es?mid=b10801000000"
+      }
+    ],
+    "note": "충남 천안 · 석사·박사 과정. 인공지능·데이터베이스·컴퓨터비전 등 연구 분야를 포함합니다. 2027학년도 입시 날짜는 이 사이트에 아직 검증·등록되지 않았습니다.",
+    "color": "#d5d5ed",
+    "source_checked_at": "2026-12-04"
+  },
+  {
+    "id": "cbnu-bigdata-unconfirmed",
+    "uni": "충북대",
+    "dept": "일반대학원 빅데이터 학과 간 협동과정",
+    "type": "일정 확인 필요",
+    "domain": "ai",
+    "confirmed": false,
+    "apply_start": null,
+    "apply_end": null,
+    "interview": null,
+    "result": null,
+    "next": null,
+    "links": [
+      {
+        "label": "공식 과정·모집 안내",
+        "url": "https://graduate.cbnu.ac.kr/home/sub.php?menukey=10927"
+      }
+    ],
+    "note": "충북 청주 · 학과 간 협동과정으로 빅데이터 융복합 교육을 운영합니다. 2027학년도 입시 날짜는 이 사이트에 아직 검증·등록되지 않았습니다.",
+    "color": "#dce6c5",
+    "source_checked_at": "2026-12-04"
+  },
 ];
 
 // 색상 팔레트 (대학별) — 파스텔톤
 const UNI_COLORS = {
+  "한국기술교육대": "#d5d5ed",
+  "강원대": "#cde2dd",
+  "전북대": "#ddd1ed",
+  "전남대": "#e9cddd",
+  "경상국립대": "#cde6df",
+  "부경대": "#d5c9ed",
   "KAIST":        "#d8c5f8",
   "POSTECH":      "#c5f0f5",
   "서울대":        "#f8c5c5",
