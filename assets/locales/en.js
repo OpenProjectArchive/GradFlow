@@ -385,7 +385,7 @@ const EN = {
   "다크모드": "Toggle dark mode",
   "2027학년도 AI 대학원 입시 일정": "2027 Graduate Admissions in Korea",
   "마감일을": "Your deadlines,",
-  "한눈에": "at a glance",
+  "한눈에": "on one timeline",
   "보자": "",
   "AI·컴퓨터과학 + 뇌과학·뇌공학·인지과학 대학원 일정을": "Graduate schedules in AI, computer science, neuroscience, brain engineering, and cognitive science.",
   "가로 타임라인·D-day·지원 트래커로 보여줘요.": "Plan ahead with a timeline, countdowns, and an application tracker.",
