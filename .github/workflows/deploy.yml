@@ -31,8 +31,11 @@ jobs:
           ref: main
       - name: Check JavaScript and lab data
         run: |
+          node --check assets/i18n.js
+          node --check assets/locales/en.js
           node --check assets/app.js
           node --check assets/data.js
+          node scripts/check-translations.cjs
           python -m json.tool assets/labs.json > /dev/null
       - name: Prepare static site
         run: |

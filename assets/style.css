@@ -715,3 +715,30 @@ h1 {
   .modal-box { padding: 20px 16px; }
   .modal-dates-grid { flex-direction: column; }
 }
+
+/* Language controls and longer English labels. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.language-switch .select { min-height: 34px; cursor: pointer; }
+.gantt-uni, .gantt-dept { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm-uni-row { flex-wrap: wrap; min-width: 0; }
+.track-btn { flex-shrink: 0; }
+html[lang="en"] .dday-card { flex-basis: 150px; }
+html[lang="en"] .adm-date-label { min-width: 76px; }
+html[lang="en"] .nav-links a { padding-inline: 8px; white-space: nowrap; }
+@media (max-width: 1100px) {
+  html[lang="en"] .nav-links { display: none; }
+}
+@media (max-width: 600px) {
+  .nav { gap: 8px; }
+  #trackerNavBtn { display: none; }
+  .filter-bar-wrap { position: relative; top: auto; }
+  #filterChips { flex-basis: 100%; max-height: 180px; overflow-y: auto; }
+  .tracker-header, .modal-top { flex-wrap: wrap; }
+  .control-group { flex-wrap: wrap; min-width: 0; }
+  #targetUni { max-width: 100%; }
+  .planner-header { flex-wrap: wrap; }
+}
+.gantt-label { min-width: 0; }
+@media (max-width: 600px) {
+  .planner-timeline { grid-template-columns: 1fr; }
+}

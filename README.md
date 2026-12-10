@@ -4,6 +4,8 @@
 
 **[GradFlow 시작하기 →](https://openprojectarchive.github.io/GradFlow/)**
 
+상단 언어 메뉴에서 한국어와 영어를 전환할 수 있습니다. [English version](https://openprojectarchive.github.io/GradFlow/?lang=en)으로 바로 접속할 수도 있으며, 언어를 바꿔도 저장된 지원·플래너 기록은 유지됩니다.
+
 설치나 회원가입 없이 웹브라우저에서 이용할 수 있습니다.
 
 ## 이렇게 사용하세요
